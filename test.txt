@@ -4,4 +4,4 @@ let y = 2;
 let z = y + 1;
 z = z + x;
 
-display z;
+display (z);

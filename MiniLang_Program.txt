@@ -1,11 +1,28 @@
+// Arithmetic Expresions
+display (7 + 2 * 5);
+display (2 ^ 3 ^ 2);
+// Unary Operators
+display (-5);
+display (-(4 + 3));
+// Variables
 let x = 5;
-let y = x + 3;
-let z = true;
-let abc = 15;
+let y = x * 3;
 display (y);
-// comment
-
-display (3 + 4 * 2);
-
-let x = 6;  //comment: replace x with new number
+display ("Hey");
+// Assignment
+let z = 5;
+z = z + 2;
 display (x);
+// Built-in functions
+display (abs(-12));
+display (pow(2,4));
+display (max(abs(-12), min(20, pow(2,3))));
+display (sqrt(4));
+// Comparison
+display (10 > 5 && 3 < 4);
+display (!(5 == 5));
+// Conditional
+let score = 85;
+if score >= 70
+display ("A+")
+else 0;

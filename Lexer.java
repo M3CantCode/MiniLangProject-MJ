@@ -100,7 +100,7 @@ public class Lexer {
                 else throw new RuntimeException("Error (line " + line + "): Unexpected character '|'. Did you mean '||'?");
             }
 
-            // Division or single-line comment
+            // Checks for division (/) or single-line comment (//)
             case '/' -> {
                 if (match('/')) {
                     while (peek() != '\n' && !isAtEnd()) advance();
