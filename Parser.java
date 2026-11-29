@@ -94,7 +94,7 @@ public class Parser {
         return new STATEMENT("ExpressionStatement", sliceTokens(start), null, expr);
     }
 
-    // --- Expressions (Lowest to Highest Precedence) ---
+    // Expressions
 
     private Expression expression() {
         traceLog("Expression");
