@@ -1,7 +1,9 @@
-//comment: testing error
-let z = 0
-display (z)
-
-let y = 2
-;
-display y    ;
+// Varible redeclaration
+let x = 5;
+let x = 10;
+// Undeclared variable
+y = x + 1;
+Unknown variable
+let x = z + 5;
+// Syntax error
+ let t = 3 + * 5;
