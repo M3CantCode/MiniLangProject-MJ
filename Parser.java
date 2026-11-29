@@ -24,6 +24,53 @@ public class Parser {
         return statList;
     }
 
+    // Token Stream helpers
+
+    private boolean match(TokenTypes... types) {
+        for (TokenTypes type : types) {
+            if (check(type)) {
+                advance();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private TOKEN consume(TokenTypes type, String message) {
+        if (check(type)) return advance();
+        throw error(peek(), message);
+    }
+
+    private boolean check(TokenTypes type) {
+        return !isAtEnd() && peek().getType() == type;
+    }
+
+    private TOKEN advance() {
+        if (!isAtEnd()) current++;
+        return previous();
+    }
+
+    private boolean isAtEnd() {
+        return current >= tokens.size() || peek().getType() == TokenTypes.EOF;
+    }
+
+    private TOKEN peek() { return tokens.get(current); }
+    private TOKEN previous() { return tokens.get(current - 1); }
+
+    private List<TOKEN> sliceTokens(int start) {
+        return new ArrayList<>(tokens.subList(start, current));
+    }
+
+    private RuntimeException error(TOKEN token, String message) {
+        return new RuntimeException("Error (line " + token.getLine() + "): " + message);
+    }
+
+    private void traceLog(String rule) {
+        if (trace) {
+            System.out.println("[PARSE] " + rule);
+        }
+    } // end of helpers
+
     // Statements
 
     private STATEMENT statement() {
@@ -92,9 +139,9 @@ public class Parser {
         Expression expr = expression();
         consume(TokenTypes.SEMICOLON, "Expected ';' after expression.");
         return new STATEMENT("ExpressionStatement", sliceTokens(start), null, expr);
-    }
+    } // end of statements
 
-    // --- Expressions (Lowest to Highest Precedence) ---
+    // Expressions
 
     private Expression expression() {
         traceLog("Expression");
@@ -228,52 +275,7 @@ public class Parser {
         }
         consume(TokenTypes.RPAREN, "Expected ')' after function arguments.");
         return new Expression.Call(callee, arguments);
-    }
+    } // end of expressions
 
-    // --- Token Stream Helpers ---
 
-    private boolean match(TokenTypes... types) {
-        for (TokenTypes type : types) {
-            if (check(type)) {
-                advance();
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private TOKEN consume(TokenTypes type, String message) {
-        if (check(type)) return advance();
-        throw error(peek(), message);
-    }
-
-    private boolean check(TokenTypes type) {
-        return !isAtEnd() && peek().getType() == type;
-    }
-
-    private TOKEN advance() {
-        if (!isAtEnd()) current++;
-        return previous();
-    }
-
-    private boolean isAtEnd() {
-        return current >= tokens.size() || peek().getType() == TokenTypes.EOF;
-    }
-
-    private TOKEN peek() { return tokens.get(current); }
-    private TOKEN previous() { return tokens.get(current - 1); }
-
-    private List<TOKEN> sliceTokens(int start) {
-        return new ArrayList<>(tokens.subList(start, current));
-    }
-
-    private RuntimeException error(TOKEN token, String message) {
-        return new RuntimeException("Error (line " + token.getLine() + "): " + message);
-    }
-
-    private void traceLog(String rule) {
-        if (trace) {
-            System.out.println("[PARSE] " + rule);
-        }
-    }
 }
