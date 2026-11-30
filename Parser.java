@@ -230,7 +230,7 @@ public class Parser {
         return new Expression.Call(callee, arguments);
     }
 
-    // --- Token Stream Helpers ---
+    // Token Stream Helpers 
 
     private boolean match(TokenTypes... types) {
         for (TokenTypes type : types) {
@@ -275,5 +275,5 @@ public class Parser {
         if (trace) {
             System.out.println("[PARSE] " + rule);
         }
-    }
+    } // end of helpers
 }
